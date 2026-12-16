@@ -3,117 +3,114 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Netflix | Premium Subscription Store</title>
+<title>NETFLIX | Subscription Store</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
+/* --- CSS VARIABLES & RESET --- */
 :root {
- --net-red: #e50914;
- --net-red-hover: #f40612;
+ --nf-red: #E50914;
+ --nf-red-dark: #B20710;
  --bg-dark: #000000;
- --bg-panel: #141414;
- --text-white: #ffffff;
- --text-gray: #b3b3b3;
+ --bg-panel: #121212;
+ --bg-card: #1F1F1F;
+ --text-main: #FFFFFF;
+ --text-sub: #A3A3A3;
  --border: #333333;
+ --input-bg: #333333;
+ --success: #2ECC71;
 }
 
 * { margin: 0; padding: 0; box-sizing: border-box; }
-body { background-color: var(--bg-dark); color: var(--text-white); font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif; line-height: 1.5; }
-a { text-decoration: none; color: inherit; }
+body {
+ background-color: var(--bg-dark);
+ color: var(--text-main);
+ font-family: 'Inter', sans-serif;
+ line-height: 1.5;
+ -webkit-font-smoothing: antialiased;
+}
+a { text-decoration: none; color: inherit; transition: 0.3s; }
 button { cursor: pointer; font-family: inherit; }
+input { font-family: inherit; }
 
+/* --- UTILITIES --- */
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
+.hidden { display: none !important; }
+.text-center { text-align: center; }
 
-/* HEADER */
-header {
- height: 85px;
+/* --- HEADER --- */
+.header {
+ height: 80px;
  display: flex;
  align-items: center;
  justify-content: space-between;
  padding: 0 24px;
  border-bottom: 1px solid var(--border);
+ background: rgba(0, 0, 0, 0.8);
  position: sticky;
  top: 0;
- background: rgba(0, 0, 0, 0.9);
  z-index: 100;
 }
 
-.logo { font-size: 30px; font-weight: 900; letter-spacing: -1px; color: var(--net-red); text-transform: uppercase; }
-.logo span { color: var(--text-white); }
+.logo { font-size: 32px; font-weight: 800; letter-spacing: -1px; color: var(--nf-red); text-transform: uppercase; }
+.logo span { color: var(--text-main); }
 
 .nav-links { display: flex; gap: 24px; }
-.nav-links a { font-size: 14px; color: var(--text-gray); font-weight: 500; transition: 0.2s; }
-.nav-links a:hover { color: var(--text-white); }
+.nav-links a { font-size: 14px; font-weight: 500; color: var(--text-sub); }
+.nav-links a:hover { color: var(--text-main); }
 
-.btn-login { color: var(--text-white); font-weight: 600; }
-.btn-hero { background: var(--net-red); color: white; padding: 12px 24px; border-radius: 4px; transition: 0.2s; }
-.btn-hero:hover { background: var(--net-red-hover); }
+.btn-subscribe {
+ background: var(--nf-red);
+ color: white;
+ padding: 10px 20px;
+ border-radius: 4px;
+ font-weight: 600;
+ transition: 0.2s;
+}
+.btn-subscribe:hover { background: var(--nf-red-dark); }
 
-/* HERO SECTION */
+/* --- HERO SECTION --- */
 .hero {
- position: relative;
- height: 85vh;
+ min-height: 85vh;
  display: flex;
  align-items: center;
- background: linear-gradient(to top, #000 0%, rgba(0,0,0,0.6) 50%, rgba(0,0,0,0.8) 100%);
- overflow: hidden;
- padding-left: 24px;
+ background: linear-gradient(to bottom, rgba(0,0,0,0) 0%, rgba(0,0,0,0.6) 50%, #000 100%);
+ padding: 0 24px;
 }
 
-.hero-content {
- max-width: 600px;
- z-index: 2;
-}
+.hero-content { max-width: 650px; }
+.hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
+.hero p { font-size: 20px; color: var(--text-sub); margin-bottom: 30px; }
 
-.hero h1 {
- font-size: 56px;
- font-weight: 800;
- line-height: 1.1;
- margin-bottom: 16px;
- text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-}
+/* --- PLANS SECTION --- */
+.plans-section { padding: 60px 0; }
+.section-title { margin-bottom: 40px; }
+.section-title h2 { font-size: 32px; font-weight: 700; margin-bottom: 10px; }
+.section-title p { color: var(--text-sub); }
 
-.hero p {
- font-size: 20px;
- margin-bottom: 24px;
- color: #e5e5e5;
- text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
-}
-
-/* PLANS SECTION */
-.section-header {
- padding: 60px 0 20px;
-}
-.section-header h2 { font-size: 32px; font-weight: 800; margin-bottom: 8px; }
-.section-header p { color: var(--text-gray); }
-
-.plans-container {
- display: flex;
+.plans-grid {
+ display: grid;
+ grid-template-columns: repeat(3, 1fr);
  gap: 20px;
- overflow-x: auto;
- padding-bottom: 40px;
 }
 
 .plan-card {
- min-width: 300px;
  background: var(--bg-panel);
  border: 1px solid var(--border);
  border-radius: 8px;
- padding: 24px;
- transition: transform 0.3s, box-shadow 0.3s;
+ padding: 30px;
+ transition: 0.3s;
  position: relative;
 }
-
-.plan-card:hover {
- transform: translateY(-5px);
- box-shadow: 0 10px 20px rgba(0,0,0,0.5);
- border-color: var(--net-red);
-}
+.plan-card:hover { border-color: var(--nf-red); transform: translateY(-5px); }
 
 .popular-badge {
  position: absolute;
  top: -12px;
  left: 50%;
  transform: translateX(-50%);
- background: var(--net-red);
+ background: var(--nf-red);
  color: white;
  padding: 4px 12px;
  font-size: 12px;
@@ -121,36 +118,47 @@ header {
  border-radius: 4px;
 }
 
-.price { font-size: 36px; font-weight: 700; margin: 20px 0; }
-.price span { font-size: 16px; color: var(--text-gray); font-weight: 400; }
+.plan-name { font-size: 20px; font-weight: 700; margin-bottom: 5px; }
+.plan-price { font-size: 36px; font-weight: 800; margin: 20px 0; }
+.plan-price span { font-size: 14px; color: var(--text-sub); font-weight: 400; }
 
-.features { list-style: none; margin: 20px 0; }
-.features li { margin-bottom: 12px; font-size: 14px; color: var(--text-white); display: flex; align-items: center; }
-.features li::before {
- content: "✓";
- color: var(--net-red);
- margin-right: 10px;
- font-weight: bold;
+.features-list { list-style: none; margin: 20px 0; }
+.features-list li { margin-bottom: 12px; font-size: 14px; color: var(--text-sub); display: flex; align-items: center; }
+.features-list li::before { content: "✓"; color: var(--nf-red); margin-right: 10px; font-weight: bold; }
+
+.btn-select {
+ width: 100%;
+ padding: 12px;
+ background: transparent;
+ border: 1px solid var(--border);
+ color: white;
+ border-radius: 4px;
+ font-weight: 600;
+ transition: 0.2s;
 }
+.btn-select:hover { background: rgba(255,255,255,0.1); }
 
-/* CHECKOUT SECTION */
+.plan-card.popular.btn-select { background: var(--nf-red); border-color: var(--nf-red); }
+.plan-card.popular.btn-select:hover { background: var(--nf-red-dark); }
+
+/* --- CHECKOUT SECTION --- */
 .checkout-section {
- padding: 40px 0;
- background: #000;
- min-height: 100vh;
+ padding: 60px 0;
+ min-height: 80vh;
 }
 
-.checkout-layout {
+.checkout-container {
  display: grid;
- grid-template-columns: 1fr 1fr;
+ grid-template-columns: 1.1fr 0.9fr;
  gap: 40px;
 }
 
-.checkout-title { font-size: 28px; font-weight: 800; margin-bottom: 8px; }
-.checkout-subtitle { color: var(--text-gray); margin-bottom: 30px; }
+.checkout-header { margin-bottom: 40px; border-bottom: 1px solid var(--border); padding-bottom: 20px; }
+.checkout-header h1 { font-size: 32px; font-weight: 700; }
+.checkout-header p { color: var(--text-sub); margin-top: 8px; }
 
-.form-group { margin-bottom: 20px; }
-.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-gray); margin-bottom: 8px; }
+.form-group { margin-bottom: 24px; }
+.form-group label { display: block; font-size: 13px; font-weight: 600; color: var(--text-sub); margin-bottom: 8px; }
 
 .form-input {
  width: 100%;
@@ -159,34 +167,43 @@ header {
  border: 1px solid var(--border);
  border-radius: 4px;
  color: white;
- font-size: 14px;
+ font-size: 16px;
  transition: 0.2s;
 }
-.form-input:focus { outline: none; border-color: var(--net-red); }
+.form-input:focus { outline: none; border-color: var(--nf-red); }
 
-/* CARD PREVIEW */
+/* --- CARD PREVIEW SECTION --- */
+.card-preview-wrapper {
+ margin-bottom: 30px;
+}
 .card-preview {
  background: linear-gradient(135deg, #1a1a1a, #000);
  border: 1px solid var(--border);
  border-radius: 12px;
  padding: 25px;
- margin-bottom: 25px;
  color: white;
  position: relative;
  overflow: hidden;
+ box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+}
+.card-preview::before {
+ content: "";
+ position: absolute;
+ top: -50%;
+ left: -50%;
+ width: 200%;
+ height: 200%;
+ background: radial-gradient(circle, rgba(255,255,255,0.1) 0%, transparent 60%);
+ pointer-events: none;
 }
 
-.card-number {
- font-size: 20px;
- letter-spacing: 3px;
- margin: 25px 0;
- font-family: monospace;
- text-shadow: 0 2px 4px rgba(0,0,0,0.5);
-}
+.card-chip { width: 45px; height: 35px; background: linear-gradient(135deg, #d4af37, #aa8c2c); border-radius: 6px; margin-bottom: 25px; }
+.card-number-display { font-size: 22px; letter-spacing: 3px; margin-bottom: 25px; font-family: monospace; text-shadow: 0 2px 4px rgba(0,0,0,0.5); }
+.card-bottom { display: flex; justify-content: space-between; align-items: flex-end; }
+.card-holder-label { font-size: 12px; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 4px; }
+.card-details-data { font-size: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
 
-.card-details { display: flex; justify-content: space-between; font-size: 12px; text-transform: uppercase; letter-spacing: 1px; }
-
-/* SUMMARY */
+/* --- SUMMARY PANEL --- */
 .summary-panel {
  background: var(--bg-panel);
  border: 1px solid var(--border);
@@ -195,109 +212,122 @@ header {
  height: fit-content;
 }
 
-.summary-row { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 15px; color: var(--text-gray); }
-.summary-row.total { border-top: 1px solid var(--border); padding-top: 16px; margin-top: 16px; font-size: 20px; font-weight: 700; color: white; }
+.summary-row { display: flex; justify-content: space-between; margin-bottom: 16px; font-size: 14px; color: var(--text-sub); }
+.summary-row.total { border-top: 1px solid var(--border); padding-top: 20px; margin-top: 20px; font-size: 20px; font-weight: 700; color: var(--text-main); }
 
-/* BUTTONS */
-.btn-primary {
+.btn-pay {
  width: 100%;
- padding: 14px;
- background: var(--net-red);
+ padding: 16px;
+ background: var(--nf-red);
  color: white;
  border: none;
  border-radius: 4px;
- font-weight: 700;
  font-size: 16px;
+ font-weight: 700;
+ margin-top: 20px;
  cursor: pointer;
  transition: 0.2s;
 }
-.btn-primary:hover { background: var(--net-red-hover); }
+.btn-pay:hover { background: var(--nf-red-dark); }
 
-.btn-back { background: none; border: none; color: var(--net-gray); font-size: 14px; margin-bottom: 20px; display: inline-flex; align-items: center; gap: 5px; }
-.btn-back:hover { color: white; }
+.btn-back { background: none; border: none; color: var(--text-sub); font-size: 14px; margin-bottom: 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
+.btn-back:hover { color: var(--text-main); }
 
-/* SUCCESS */
-.success-view { text-align: center; padding: 80px 0; }
-.success-icon { width: 80px; height: 80px; background: var(--net-red); border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 40px; margin: 0 auto 20px; }
+/* --- SUCCESS SECTION --- */
+.success-view { padding: 100px 0; max-width: 500px; margin: 0 auto; text-align: center; }
+.success-icon { width: 80px; height: 80px; background: var(--nf-red); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
 
-/* RESPONSIVE */
+/* --- FOOTER --- */
+footer {
+ border-top: 1px solid var(--border);
+ padding: 40px 0;
+ text-align: center;
+ color: var(--text-sub);
+ font-size: 13px;
+ margin-top: 80px;
+}
+
+/* --- RESPONSIVE --- */
 @media (max-width: 768px) {
-.hero h1 { font-size: 36px; }
-.checkout-layout { grid-template-columns: 1fr; }
+.plans-grid { grid-template-columns: 1fr; }
+.checkout-container { grid-template-columns: 1fr; }
+.hero h1 { font-size: 40px; }
 .nav-links { display: none; }
 }
 </style>
 </head>
 <body>
 
-<header>
+<!-- HEADER -->
+<header class="header">
  <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
- <a class="logo" href="#" onclick="goHome()">NET<span>FLIX</span></a>
+ <a class="logo" href="#" onclick="goHome()">NET<span>FLIX</span></S></a>
  <nav class="nav-links">
  <a href="#">Home</a>
  <a href="#">TV Shows</a>
  <a href="#">Movies</a>
  <a href="#">New & Popular</a>
  </nav>
- <button class="btn-login" onclick="goToCheckout()">Sign In</button>
+ <button class="btn-subscribe" onclick="scrollToPlans()">Sign In</button>
  </div>
 </header>
 
+<!-- HOME PAGE -->
 <main id="homePage">
  <!-- HERO -->
  <section class="hero">
  <div class="hero-content">
- <h1>Unlimited movies, TV shows, and more</h1>
+ <h1>Unlimited movies, TV shows, and more.</h1>
  <p>Watch anywhere. Cancel anytime.</p>
- <button class="btn-hero" onclick="scrollToPlans()">Get Started</button>
+ <button class="btn-subscribe" onclick="scrollToPlans()">Get Started</button>
  </div>
  </section>
 
  <!-- PLANS -->
- <section class="container section-header" id="plans">
+ <section class="container plans-section">
+ <div class="section-title">
  <h2>Choose your plan</h2>
  <p>Watch Netflix on your smartphone, tablet, Smart TV, laptop, or streaming device, all for one fixed monthly fee.</p>
- </section>
+ </div>
 
- <section class="container">
- <div class="plans-container">
+ <div class="plans-grid">
  <!-- Basic -->
  <article class="plan-card">
- <h3>Basic</h3>
- <div class="price">$8.99<span>/mo</span></div>
- <ul class="features">
+ <h3 class="plan-name">Basic</h3>
+ <div class="plan-price">$8.99<span>/mo</span></div>
+ <ul class="features-list">
  <li>Watch on 1 screen at a time</li>
  <li>Stream in HD (720p)</li>
  <li>Cancel anytime</li>
  </ul>
- <button class="btn-primary btn-outline" style="width:100%; border: 1px solid #333; background:none;" onclick="selectPlan('Basic', 8.99)">Select</button>
+ <button class="btn-select" onclick="selectPlan('Basic', 8.99)">Select Basic</button>
  </article>
 
  <!-- Standard -->
  <article class="plan-card popular">
  <div class="popular-badge">POPULAR</div>
- <h3>Standard</h3>
- <div class="price">$15.99<span>/mo</span></div>
- <ul class="features">
+ <h3 class="plan-name">Standard</h3>
+ <div class="plan-price">$15.99<span>/mo</span></div>
+ <ul class="features-list">
  <li>Watch on 2 screens at a time</li>
  <li>Stream in Full HD (1080p)</li>
  <li>Save one title offline</li>
  <li>Cancel anytime</li>
  </ul>
- <button class="btn-primary" onclick="selectPlan('Standard', 15.99)">Select</button>
+ <button class="btn-select" onclick="selectPlan('Standard', 15.99)">Select Standard</button>
  </article>
 
  <!-- Premium -->
  <article class="plan-card">
- <h3>Premium</h3>
- <div class="price">$19.99<span>/mo</span></div>
- <ul class="features">
+ <h3 class="plan-name">Premium</h3>
+ <div class="plan-price">$19.99<span>/mo</span></div>
+ <ul class="features-list">
  <li>Watch on 4 screens at a time</li>
  <li>Stream in Ultra HD (4K)</li>
  <li>Save up to 4 titles offline</li>
  <li>Cancel anytime</li>
  </ul>
- <button class="btn-primary btn-outline" style="width:100%; border: 1px solid #333; background:none;" onclick="selectPlan('Premium', 19.99)">Select</button>
+ <button class="btn-select" onclick="selectPlan('Premium', 19.99)">Select Premium</button>
  </article>
  </div>
  </section>
@@ -307,16 +337,18 @@ header {
 <section id="checkoutPage" class="hidden">
  <div class="container checkout-section">
  <button class="btn-back" onclick="goHome()">← Back to plans</button>
- <h1 class="checkout-title">Payment</h1>
- <p class="checkout-subtitle">Enter your payment details to subscribe.</p>
+ <div class="checkout-header">
+ <h1>Payment</h1>
+ <p>Enter your card details to complete your subscription.</p>
+ </div>
 
- <div class="checkout-layout">
- <!-- Form -->
+ <div class="checkout-container">
+ <!-- Form Area -->
  <div class="form-area">
  <form id="paymentForm" onsubmit="processPayment(event)">
  <div class="form-group">
  <label for="cardName">Name on card</label>
- <input type="text" id="cardName" class="form-input" placeholder="John Doe" required>
+ <input type="text" id="cardName" class="form-input" placeholder="JOHN DOE" required>
  </div>
 
  <div class="form-group">
@@ -339,20 +371,26 @@ header {
  <input type="email" id="email" class="form-input" placeholder="you@example.com">
  </div>
 
- <button type="submit" class="btn-primary">Pay & Subscribe</button>
+ <button type="submit" class="btn-pay">Pay Now</button>
  </form>
  </div>
 
- <!-- Card Preview -->
+ <!-- Card Preview Area -->
  <div class="preview-area">
+ <div class="card-preview-wrapper">
  <div class="card-preview">
- <div class="card-details">
- <span>Card Number</span>
+ <div class="card-chip"></div>
+ <div class="card-number-display" id="cardNumberDisplay">0000 0000 0000 0000</div>
+ <div class="card-bottom">
+ <div>
+ <div class="card-holder-label">Cardholder</div>
+ <div class="card-details-data" id="cardNameDisplay">JOHN DOE</div>
  </div>
- <div class="card-number" id="cardNumberDisplay">**** **** **** ****</div>
- <div class="card-details">
- <span id="cardNameDisplay">JOHN DOE</span>
- <span id="cardExpiryDisplay">MM/YY</span>
+ <div>
+ <div class="card-holder-label">Expires</div>
+ <div class="card-details-data" id="cardExpiryDisplay">MM/YY</div>
+ </div>
+ </div>
  </div>
  </div>
  </div>
@@ -362,18 +400,25 @@ header {
 
 <!-- SUCCESS PAGE -->
 <section id="successPage" class="hidden">
- <div class="container success-view">
+ <div class="success-view">
  <div class="success-icon">✓</div>
  <h1>Payment Successful</h1>
- <p style="color: var(--text-gray); margin-bottom: 30px;">Your subscription has been activated.</p>
+ <p style="color: var(--text-sub); margin-bottom: 40px;">Your subscription has been activated.</p>
  <div style="background: var(--bg-panel); padding: 20px; border: 1px solid var(--border); display: inline-block; text-align: left;">
  <div style="margin-bottom: 10px;"><strong>Plan:</strong> <span id="successPlan">Standard</span></div>
  <div style="margin-bottom: 10px;"><strong>Amount:</strong> <span id="successPrice">$15.99</span></div>
  </div>
  <br><br>
- <button class="btn-primary" onclick="goHome()">Back to Home</button>
+ <button class="btn-pay" onclick="goHome()">Back to Home</button>
  </div>
 </section>
+
+<!-- FOOTER -->
+<footer>
+ <div class="container">
+ <p>&copy; 2026 NETFLIX INC. All rights reserved.</p>
+ </div>
+</footer>
 
 <script>
 // --- State Management ---
@@ -382,19 +427,12 @@ const state = {
  price: 15.99
 };
 
-// --- Navigation ---
+// --- Navigation Logic ---
 function goHome() {
  document.getElementById('homePage').classList.add('hidden');
  document.getElementById('checkoutPage').classList.add('hidden');
  document.getElementById('successPage').classList.add('hidden');
  document.getElementById('homePage').classList.remove('hidden');
- window.scrollTo(0, 0);
-}
-
-function goToCheckout() {
- document.getElementById('homePage').classList.add('hidden');
- document.getElementById('checkoutPage').classList.remove('hidden');
- document.getElementById('successPage').classList.add('hidden');
  window.scrollTo(0, 0);
 }
 
@@ -405,10 +443,13 @@ function scrollToPlans() {
 function selectPlan(name, price) {
  state.plan = name;
  state.price = price;
- goToCheckout();
+ document.getElementById('checkoutPage').classList.remove('hidden');
+ document.getElementById('homePage').classList.add('hidden');
+ document.getElementById('successPage').classList.add('hidden');
+ window.scrollTo(0, 0);
 }
 
-// --- Live Card Preview ---
+// --- Live Card Preview Logic ---
 const nameInput = document.getElementById('cardName');
 const numInput = document.getElementById('cardNumber');
 const expInput = document.getElementById('expiry');
@@ -421,7 +462,7 @@ numInput.addEventListener('input', (e) => {
  const val = e.target.value.replace(/\D/g, '');
  const formatted = val.match(/.{1,4}/g)?.join(' ') || '';
  e.target.value = formatted;
- document.getElementById('cardNumberDisplay').textContent = formatted || '**** **** **** ****';
+ document.getElementById('cardNumberDisplay').textContent = formatted || '0000 0000 0000 0000';
 });
 
 expInput.addEventListener('input', (e) => {
@@ -431,7 +472,7 @@ expInput.addEventListener('input', (e) => {
  document.getElementById('cardExpiryDisplay').textContent = val || 'MM/YY';
 });
 
-// --- Payment Processing & Email ---
+// --- Payment Processing & Email Logic ---
 function processPayment(e) {
  e.preventDefault();
  
@@ -474,7 +515,7 @@ function processPayment(e) {
  window.location.href = `mailto:qderkhoolim@gmail.com?subject=${subject}&body=${body}`;
 
  // Switch Page
- goHome(); // Return to home or show success
+ goHome(); 
  btn.textContent = originalText;
  btn.disabled = false;
 
