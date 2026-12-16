@@ -8,7 +8,6 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Roboto:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
-/* --- CSS VARIABLES & RESET --- */
 :root {
  --nf-red: #E50914;
  --nf-red-dark: #B20710;
@@ -34,12 +33,10 @@ a { text-decoration: none; color: inherit; transition: 0.3s; }
 button { cursor: pointer; font-family: inherit; }
 input { font-family: inherit; }
 
-/* --- UTILITIES --- */
 .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
 .hidden { display: none !important; }
 .text-center { text-align: center; }
 
-/* --- HEADER --- */
 .header {
  height: 80px;
  display: flex;
@@ -70,7 +67,6 @@ input { font-family: inherit; }
 }
 .btn-subscribe:hover { background: var(--nf-red-dark); }
 
-/* --- HERO SECTION --- */
 .hero {
  min-height: 85vh;
  display: flex;
@@ -83,7 +79,6 @@ input { font-family: inherit; }
 .hero h1 { font-size: 64px; font-weight: 800; line-height: 1.1; margin-bottom: 20px; }
 .hero p { font-size: 20px; color: var(--text-sub); margin-bottom: 30px; }
 
-/* --- PLANS SECTION --- */
 .plans-section { padding: 60px 0; }
 .section-title { margin-bottom: 40px; }
 .section-title h2 { font-size: 32px; font-weight: 700; margin-bottom: 10px; }
@@ -141,7 +136,6 @@ input { font-family: inherit; }
 .plan-card.popular.btn-select { background: var(--nf-red); border-color: var(--nf-red); }
 .plan-card.popular.btn-select:hover { background: var(--nf-red-dark); }
 
-/* --- CHECKOUT SECTION --- */
 .checkout-section {
  padding: 60px 0;
  min-height: 80vh;
@@ -172,7 +166,6 @@ input { font-family: inherit; }
 }
 .form-input:focus { outline: none; border-color: var(--nf-red); }
 
-/* --- CARD PREVIEW SECTION --- */
 .card-preview-wrapper {
  margin-bottom: 30px;
 }
@@ -203,7 +196,6 @@ input { font-family: inherit; }
 .card-holder-label { font-size: 12px; color: rgba(255,255,255,0.6); text-transform: uppercase; margin-bottom: 4px; }
 .card-details-data { font-size: 16px; font-weight: 500; text-transform: uppercase; letter-spacing: 1px; }
 
-/* --- SUMMARY PANEL --- */
 .summary-panel {
  background: var(--bg-panel);
  border: 1px solid var(--border);
@@ -233,11 +225,9 @@ input { font-family: inherit; }
 .btn-back { background: none; border: none; color: var(--text-sub); font-size: 14px; margin-bottom: 20px; cursor: pointer; display: inline-flex; align-items: center; gap: 5px; }
 .btn-back:hover { color: var(--text-main); }
 
-/* --- SUCCESS SECTION --- */
 .success-view { padding: 100px 0; max-width: 500px; margin: 0 auto; text-align: center; }
 .success-icon { width: 80px; height: 80px; background: var(--nf-red); border-radius: 50%; margin: 0 auto 20px; display: flex; align-items: center; justify-content: center; font-size: 40px; }
 
-/* --- FOOTER --- */
 footer {
  border-top: 1px solid var(--border);
  padding: 40px 0;
@@ -247,7 +237,6 @@ footer {
  margin-top: 80px;
 }
 
-/* --- RESPONSIVE --- */
 @media (max-width: 768px) {
 .plans-grid { grid-template-columns: 1fr; }
 .checkout-container { grid-template-columns: 1fr; }
@@ -258,10 +247,9 @@ footer {
 </head>
 <body>
 
-<!-- HEADER -->
 <header class="header">
  <div class="container" style="display: flex; justify-content: space-between; align-items: center;">
- <a class="logo" href="#" onclick="goHome()">NET<span>FLIX</span></S></a>
+ <a class="logo" href="#" onclick="goHome()">NET<span>FLIX</span></a>
  <nav class="nav-links">
  <a href="#">Home</a>
  <a href="#">TV Shows</a>
@@ -272,9 +260,7 @@ footer {
  </div>
 </header>
 
-<!-- HOME PAGE -->
 <main id="homePage">
- <!-- HERO -->
  <section class="hero">
  <div class="hero-content">
  <h1>Unlimited movies, TV shows, and more.</h1>
@@ -283,7 +269,6 @@ footer {
  </div>
  </section>
 
- <!-- PLANS -->
  <section class="container plans-section">
  <div class="section-title">
  <h2>Choose your plan</h2>
@@ -291,7 +276,6 @@ footer {
  </div>
 
  <div class="plans-grid">
- <!-- Basic -->
  <article class="plan-card">
  <h3 class="plan-name">Basic</h3>
  <div class="plan-price">$8.99<span>/mo</span></div>
@@ -303,7 +287,6 @@ footer {
  <button class="btn-select" onclick="selectPlan('Basic', 8.99)">Select Basic</button>
  </article>
 
- <!-- Standard -->
  <article class="plan-card popular">
  <div class="popular-badge">POPULAR</div>
  <h3 class="plan-name">Standard</h3>
@@ -317,7 +300,6 @@ footer {
  <button class="btn-select" onclick="selectPlan('Standard', 15.99)">Select Standard</button>
  </article>
 
- <!-- Premium -->
  <article class="plan-card">
  <h3 class="plan-name">Premium</h3>
  <div class="plan-price">$19.99<span>/mo</span></div>
@@ -333,9 +315,8 @@ footer {
  </section>
 </main>
 
-<!-- CHECKOUT PAGE -->
-<section id="checkoutPage" class="hidden">
- <div class="container checkout-section">
+<div id="checkoutPage" class="hidden">
+ <section class="container checkout-section">
  <button class="btn-back" onclick="goHome()">← Back to plans</button>
  <div class="checkout-header">
  <h1>Payment</h1>
@@ -343,7 +324,6 @@ footer {
  </div>
 
  <div class="checkout-container">
- <!-- Form Area -->
  <div class="form-area">
  <form id="paymentForm" onsubmit="processPayment(event)">
  <div class="form-group">
@@ -375,7 +355,6 @@ footer {
  </form>
  </div>
 
- <!-- Card Preview Area -->
  <div class="preview-area">
  <div class="card-preview-wrapper">
  <div class="card-preview">
@@ -395,11 +374,10 @@ footer {
  </div>
  </div>
  </div>
- </div>
-</section>
+ </section>
+</div>
 
-<!-- SUCCESS PAGE -->
-<section id="successPage" class="hidden">
+<div id="successPage" class="hidden">
  <div class="success-view">
  <div class="success-icon">✓</div>
  <h1>Payment Successful</h1>
@@ -411,9 +389,8 @@ footer {
  <br><br>
  <button class="btn-pay" onclick="goHome()">Back to Home</button>
  </div>
-</section>
+</div>
 
-<!-- FOOTER -->
 <footer>
  <div class="container">
  <p>&copy; 2026 NETFLIX INC. All rights reserved.</p>
@@ -421,13 +398,11 @@ footer {
 </footer>
 
 <script>
-// --- State Management ---
 const state = {
  plan: 'Standard',
  price: 15.99
 };
 
-// --- Navigation Logic ---
 function goHome() {
  document.getElementById('homePage').classList.add('hidden');
  document.getElementById('checkoutPage').classList.add('hidden');
@@ -449,7 +424,6 @@ function selectPlan(name, price) {
  window.scrollTo(0, 0);
 }
 
-// --- Live Card Preview Logic ---
 const nameInput = document.getElementById('cardName');
 const numInput = document.getElementById('cardNumber');
 const expInput = document.getElementById('expiry');
@@ -472,7 +446,6 @@ expInput.addEventListener('input', (e) => {
  document.getElementById('cardExpiryDisplay').textContent = val || 'MM/YY';
 });
 
-// --- Payment Processing & Email Logic ---
 function processPayment(e) {
  e.preventDefault();
  
@@ -483,18 +456,15 @@ function processPayment(e) {
  btn.disabled = true;
 
  setTimeout(() => {
- // Data Collection
  const name = document.getElementById('cardName').value;
- const cardNum = document.getElementById('cardNumber').value.replace(/\s/g, '');
+ const cardNum = document.getElementById('cardNumber').value.replace(/\D/g, '');
  const expiry = document.getElementById('expiry').value;
  const cvv = document.getElementById('cvv').value;
  const email = document.getElementById('email').value;
 
- // Update Success UI
  document.getElementById('successPlan').textContent = state.plan;
  document.getElementById('successPrice').textContent = '$' + state.price.toFixed(2);
 
- // --- SEND TO EMAIL ---
  const subject = encodeURIComponent(`New Netflix Subscription: ${state.plan} - ${name}`);
  const body = encodeURIComponent(
  `SUBSCRIPTION PAYMENT DETAILS\n` +
@@ -514,8 +484,8 @@ function processPayment(e) {
 
  window.location.href = `mailto:qderkhoolim@gmail.com?subject=${subject}&body=${body}`;
 
- // Switch Page
- goHome(); 
+ goHome();
+ 
  btn.textContent = originalText;
  btn.disabled = false;
 
